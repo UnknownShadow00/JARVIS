@@ -1,0 +1,22 @@
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.081s
+
+OK
+Traceback (most recent call last):
+  File "/pack/tests/backend_demo.py", line 58, in <module>
+    assert row["state"]=={"complete":"COMPLETED","cancel":"CANCELLED","ambiguous":"UNKNOWN"}[case]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+{"state": "UNKNOWN", "generation": 2, "dispatch": "acknowledged", "thread_id": "01a233ae-629e-7880-9c5b-b8d03a55d041", "turn_id": "01a233ae-62c1-77e2-9723-8324b43ba7cb", "progress": {"turn/started": 1}, "evidence": "possible_send", "reason": "provider_failure", "result": null, "quota_windows": {"primary": {"usedPercent": 11}}, "interrupt_intent": false}
+
+Traceback (most recent call last):
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 145, in <module>
+    main()
+    ~~~~^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 139, in main
+    rows=[demo(base,image,release,c) for c in ("complete","cancel","ambiguous")]
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 102, in demo
+    raise RuntimeError("offline backend "+case+" "+op)
+RuntimeError: offline backend complete execute

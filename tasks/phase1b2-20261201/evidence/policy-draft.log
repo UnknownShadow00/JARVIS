@@ -1,0 +1,23 @@
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
+Traceback (most recent call last):
+  File "/pack/tests/install_cage.py", line 36, in <module>
+    sys.stderr.buffer.write(check.stderr);raise RuntimeError("sudo-rs positive policy listing")
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: sudo-rs positive policy listing
+Traceback (most recent call last):
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 150, in <module>
+    main()
+    ~~~~^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 143, in main
+    controls[name]=json.loads(subprocess.check_output(argv,timeout=25))
+                              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/bwrap', '--unshare-all', '--uid', '0', '--gid', '0', '--hostname', 'nexus-services', '--die-with-parent', '--new-session', '--cap-drop', 'ALL', '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64', '--dir', '/opt', '--dir', '/etc', '--dir', '/qa-marker', '--dev', '/dev', '--proc', '/proc', '--size', '134217728', '--tmpfs', '/tmp', '--clearenv', '--setenv', 'PATH', '/usr/sbin:/usr/bin:/bin', '--setenv', 'HOME', '/tmp', '--chdir', '/tmp', '--ro-bind', '/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2', '/pack', '--ro-bind', '/tmp/j1b2-lxafgxwy/install.zip', '/input.zip', '--ro-bind', '/tmp/j1b2-lxafgxwy/image', '/image', '--ro-bind', '/usr/lib/cargo/bin/visudo', '/etc/alternatives/visudo', '--ro-bind', '/usr/lib/cargo/bin/sudo', '/etc/alternatives/sudo', '/usr/bin/python3.14', '-IB', '/pack/tests/install_cage.py']' returned non-zero exit status 1.

@@ -1,0 +1,33 @@
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.299s
+
+OK
+Traceback (most recent call last):
+  File "/pack/tests/campaign_cage.py", line 20, in <module>
+    assert worker.main()==0
+           ~~~~~~~~~~~^^
+  File "/image/src/app/agent/codex/worker.py", line 165, in main
+    ensure(os.getuid() == os.geteuid() == os.getgid() == os.getegid() == 1002
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           and set(os.getgroups()) <= {1002}, "worker_identity")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/image/src/app/agent/codex/worker.py", line 57, in ensure
+    raise WorkerStop(reason)
+app.agent.codex.worker.WorkerStop: worker_identity
+Traceback (most recent call last):
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 155, in <module>
+    main()
+    ~~~~^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 148, in main
+    controls["campaign"]=json.loads(subprocess.check_output(argv,timeout=10))
+                                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/bwrap', '--unshare-all', '--uid', '1002', '--gid', '1002', '--hostname', 'nexus-services', '--die-with-parent', '--new-session', '--cap-drop', 'ALL', '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64', '--dir', '/opt', '--dir', '/etc', '--dir', '/qa-marker', '--dev', '/dev', '--proc', '/proc', '--size', '134217728', '--tmpfs', '/tmp', '--clearenv', '--setenv', 'PATH', '/usr/sbin:/usr/bin:/bin', '--setenv', 'HOME', '/tmp', '--chdir', '/tmp', '--ro-bind', '/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2', '/pack', '--ro-bind', '/tmp/j1b2-oucw4cgq/image', '/image', '/usr/bin/python3.14', '-IB', '/pack/tests/campaign_cage.py']' returned non-zero exit status 1.

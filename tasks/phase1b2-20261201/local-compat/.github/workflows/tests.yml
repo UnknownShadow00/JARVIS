@@ -1,0 +1,77 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, "dev/v2-*", "release/jarvis-v2-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop-contracts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/electron
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm audit --audit-level=high
+
+  headless:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.4"
+      - run: python -m compileall -q app scripts tests
+      - name: Install hash-locked headless application
+        run: |
+          python -m venv "$RUNNER_TEMP/jarvis-headless"
+          "$RUNNER_TEMP/jarvis-headless/bin/python" -m pip install --require-hashes -r requirements-core-linux-3.14.txt
+          "$RUNNER_TEMP/jarvis-headless/bin/python" -m pip check
+      - name: Verify fresh disposable enrollment and restart
+        run: |
+          export JARVIS_CONFIG_PATH="$PWD/config.yaml.example"
+          "$RUNNER_TEMP/jarvis-headless/bin/python" -m app.agent.local_dev init "$RUNNER_TEMP/jarvis-disposable"
+          "$RUNNER_TEMP/jarvis-headless/bin/python" - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from app.agent.local_dev import open_store
+          for expected in (1, 2):
+              authority = open_store(Path(os.environ["RUNNER_TEMP"]) / "jarvis-disposable")
+              try:
+                  ready = authority.readiness()
+                  assert ready["enrollment"]["verified"] and ready["owner_generation"] == expected
+              finally:
+                  authority.close()
+          PYTHON
+
+  test:
+    env:
+      JARVIS_OFFLINE_DEPS: ${{ vars.JARVIS_OFFLINE_DEPS }}
+    # Operator-owned label for a disposable, prequalified hosted image. Never
+    # point PR jobs at a trusted/persistent self-hosted or production machine.
+    # The fallback stays active and fails closed if the bundle is unavailable.
+    runs-on: ${{ vars.JARVIS_QUALIFIED_OFFLINE_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # No installs or broad pytest fallback. An unqualified hosted image must
+      # fail, not yield a green partial check. Runner provisioning/qualification
+      # is a separate operator task; do not execute PR code on trusted hosts.
+      - name: Complete qualified offline acceptance
+        run: python3 -B scripts/offline_acceptance.py --output-dir "$RUNNER_TEMP/jarvis-offline-acceptance"

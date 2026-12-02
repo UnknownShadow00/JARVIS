@@ -1,0 +1,41 @@
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.088s
+
+OK
+Traceback (most recent call last):
+  File "/pack/tests/backend_demo.py", line 52, in <module>
+    session.open();session.thread=row["thread_id"];session.turn=row["turn_id"]
+    ~~~~~~~~~~~~^^
+  File "/image/src/app/agent/codex/session.py", line 126, in open
+    self.rpc("initialize", INIT)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/image/src/app/agent/codex/session.py", line 63, in rpc
+    return self.wire.rpc(method, params, min(self.end, time.monotonic() + 10),
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         self.effect_guard if method in ("thread/start", "turn/start") else None,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         self._turn_written if method == "turn/start" else None)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/image/src/app/agent/codex/wire.py", line 110, in rpc
+    msg = self.next(end)
+  File "/image/src/app/agent/codex/wire.py", line 68, in next
+    require(chunk, "unavailable", "app_server_closed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/image/src/app/agent/codex/policy.py", line 22, in require
+    raise Stop(category, reason)
+app.agent.codex.policy.Stop: app_server_closed
+
+{"history": false, "logging": "off", "no_route": true, "caps": 0, "no_new_privs": true}
+{"request": true, "tools": 0, "model": "gpt-6.2-sol"}
+
+Traceback (most recent call last):
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 141, in main
+    rows=[demo(base,image,release,c) for c in ("complete","cancel","ambiguous")]
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 104, in demo
+    raise RuntimeError("offline backend "+case+" "+op)
+RuntimeError: offline backend complete restart

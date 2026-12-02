@@ -1,0 +1,22 @@
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.308s
+
+OK
+Traceback (most recent call last):
+  File "/pack/tests/backend_demo.py", line 61, in <module>
+    assert row["state"]=={"complete":"COMPLETED","cancel":"CANCELLED","ambiguous":"UNKNOWN"}[case]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+{"state": "FAILED", "generation": 2, "launch_intent_at": "2026-12-01T22:35:14.689127+00:00", "state_times": {"FAILED": "2026-12-01T22:35:14.697316+00:00"}, "dispatch": "none", "thread_id": null, "turn_id": null, "progress": {}, "evidence": "local_before_turn", "reason": "provider_unavailable", "result": null, "result_verified": null, "quota_windows": null, "interrupt_intent": false}
+
+Traceback (most recent call last):
+  File "/tmp/jarvis-1b2-bundle-vWuZ77T7/source/qualification/phase1b2/offline.py", line 159, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/jarvis-1b2-bundle-vWuZ77T7/source/qualification/phase1b2/offline.py", line 153, in main
+    rows=[demo(base,image,release,c) for c in ("complete","cancel","ambiguous")]
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/jarvis-1b2-bundle-vWuZ77T7/source/qualification/phase1b2/offline.py", line 107, in demo
+    raise RuntimeError("offline backend "+case+" "+op)
+RuntimeError: offline backend complete execute

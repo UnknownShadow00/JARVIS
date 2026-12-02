@@ -1,0 +1,44 @@
+model_provider = "jarvis-subscription"
+model = "gpt-6.2-sol"
+model_catalog_json = "/policy/model-catalog.json"
+forced_login_method = "chatgpt"
+approval_policy = "never"
+sandbox_mode = "read-only"
+web_search = "disabled"
+check_for_update_on_startup = false
+
+[analytics]
+enabled = false
+
+[features]
+apps = false
+code_mode = false
+code_mode_host = false
+computer_use = false
+image_generation = false
+multi_agent = false
+multi_agent_v2 = false
+plugins = false
+shell_snapshot = false
+shell_tool = false
+unified_exec = false
+
+goals=false
+view_image=false
+hooks=false
+sleep_tool=false
+[agents]
+enabled=false
+[tools.update_plan]
+enabled=false
+[tools.experimental_request_user_input]
+enabled=false
+
+[model_providers.jarvis-subscription]
+name = "Attended ChatGPT subscription"
+base_url = "https://chatgpt.com/backend-api/codex"
+wire_api = "responses"
+requires_openai_auth = true
+supports_websockets = false
+request_max_retries = 0
+stream_max_retries = 0

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="aurora-hud"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>JARVIS</title>
+<link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="themes/tokens.css">
+<link rel="stylesheet" id="theme" data-theme-id="aurora-hud" href="themes/aurora-hud.css">
+<script src="dashboard.js" defer></script><script src="hud.js" defer></script></head>
+<body data-generation="idle" data-connection="connecting">
+<aside class="sidebar" aria-label="Workspace navigation">
+<header class="brand"><span class="monogram" aria-hidden="true">J</span><strong>JARVIS</strong></header>
+<div class="identity" aria-hidden="true"><div class="orb"><i class="orb-ring"></i><i class="orb-core"></i><i class="orb-axis"></i></div></div>
+<nav aria-label="Workspace"><button type="button" data-view="conversation" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Conversation</button>
+<button type="button" data-view="diagnostics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h5l3-8 4 14 3-8h5"/></svg>Diagnostics</button>
+<button type="button" data-view="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7m4 0h5M4 17h3m4 0h9M11 4v6M7 14v6"/></svg>Settings</button></nav>
+<div class="sidebar-foot"><span class="status-dot"></span><div>Nexus connection<small id="status" role="status">Connecting…</small></div></div></aside>
+<main>
+<header class="workspace-bar"><div>Workspace <span aria-hidden="true">/</span> <b id="location">Conversation</b></div>
+<span class="mobile-state" id="mobile-status">Connecting…</span><span class="voice"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8a4 4 0 0 1 8 0v4m-3 4a7 7 0 0 1-8-7m7 8v4m-4 0h8M3 3l18 18"/></svg> Voice off</span></header>
+<section id="conversation" class="view conversation" aria-labelledby="chat-title">
+<header class="view-head"><div><span class="eyebrow">JARVIS ASSISTANT</span><h1 id="chat-title" tabindex="-1">Conversation</h1></div>
+<button class="secondary restore" id="history" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6M12 8v5l3 2"/></svg> Restore latest turn</button></header>
+<div class="timeline panel" id="timeline" role="region" aria-label="Conversation messages" tabindex="0">
+<div id="welcome" class="welcome"><span class="signal-mark" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></span><h2>How can I help?</h2><p>Send a message to start a conversation with JARVIS.</p>
+<div class="starters" aria-label="Draft a question"><button type="button" class="secondary" data-starter="Explain ">Explain a concept</button>
+<button type="button" class="secondary" data-starter="Help me plan ">Help me plan</button></div></div>
+<div id="archive"></div><article class="turn user" id="user-card" hidden><h3>You</h3><p id="user-message"></p></article>
+<article class="turn assistant" id="assistant-card" hidden><h3>JARVIS</h3><p id="message" tabindex="0"></p><p id="turn-status" role="status"></p></article></div>
+<form class="composer panel" id="chat"><label class="sr" for="prompt">Message JARVIS</label><textarea id="prompt" rows="2" placeholder="Message JARVIS…" maxlength="8192" required></textarea>
+<div class="composer-tools"><span class="hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send</span>
+<button id="stop" class="secondary" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6z"/></svg> Stop</button><button id="submit" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 17-7-6 17-3-7-8-3Zm8 3 9-10"/></svg> Send</button></div></form>
+<div class="footer"><span id="generation" role="status">Idle</span><span id="last-model" aria-label="Last reported model" hidden></span><span id="session">Waiting for connection</span></div></section>
+<section id="diagnostics" class="view detail" aria-labelledby="diagnostics-title" hidden><header class="view-head"><div><span class="eyebrow">NEXUS</span><h1 id="diagnostics-title" tabindex="-1">Diagnostics</h1></div></header>
+<div class="panel detail-panel"><h2>Latest turn</h2><p>Elapsed times are local to each component. Network and clock differences affect comparisons.</p><dl id="measurements"><dt>Model reported by Ollama</dt><dd id="model">Awaiting inference</dd></dl><dl id="timing-rows"></dl></div></section>
+<section id="settings" class="view detail" aria-labelledby="settings-title" hidden><header class="view-head"><div><span class="eyebrow">DESKTOP</span><h1 id="settings-title" tabindex="-1">Settings</h1></div></header>
+<div class="panel detail-panel"><h2>Appearance</h2><dl><dt>Theme</dt><dd id="theme-name">Aurora HUD</dd></dl>
+<label><input type="checkbox" id="motion"> Reduce motion</label><label><input type="checkbox" id="larger"> Larger conversation text</label>
+<h2>Voice</h2><p>Desktop microphone capture is unavailable. Text chat works without audio permissions.</p></div></section>
+</main></body></html>

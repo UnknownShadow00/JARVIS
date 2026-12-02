@@ -1,0 +1,9 @@
+# Desktop theme contract
+
+The shipped theme is aurora-hud. Layout and native control fallbacks live in hud.css. The document supplies semantic regions and stable controls. hud.js consumes the four preload operations. It retains up to 24 previous turns plus the current turn in memory. On relaunch the backend restores the latest completed reply and latest turn state. The renderer stores only the two appearance preferences.
+
+Use a local CSS file under themes/ for an additional approved theme. Add its fixed ID, stylesheet path and label to the registry in dashboard.js and the Windows archive allowlist in windows/build.py. Set the root data-theme and the local link for a new default. Dashboard.selectTheme resolves only registry IDs. The document remains usable with system colors when a stylesheet fails. Keep base layout rules independent of colors, qualify new rules under the theme root when multiple sheets coexist, and support forced colors, zoom and reduced motion. Test fullscreen and compact widths. A theme has no script, network, preload or transport interface.
+
+The shipped Aurora tokens.css and the accompanying MIT notice are from fls-dev/JARVIS_Admin_Dashboard, commit b30d47355f7b672b899d81d25129ecebf56cd23b. The HUD adapts the prototype's surface and message treatments and uses the original type and radius tokens. Its cyan orb is local CSS. No audio devices or external assets are requested.
+
+Diagnostics presents an in-memory summary of the latest completed turn. Older backends can omit provider counters. Renderer presentation appears only when Chromium reports Element Timing for the first text. The next-animation-frame metric is a separate scheduling observation. Backend and PC clocks are independent. A comparison of their local delta gaps can identify buffering; subtracting their timestamps cannot measure one-way SSH latency. A newer turn replaces the prior summary. No text or identifiers go into timing logs.

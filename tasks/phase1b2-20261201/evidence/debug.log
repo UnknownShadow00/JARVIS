@@ -1,0 +1,25 @@
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.081s
+
+OK
+Traceback (most recent call last):
+  File "/pack/tests/backend_demo.py", line 58, in <module>
+    assert row["state"]=={"complete":"COMPLETED","cancel":"CANCELLED","ambiguous":"UNKNOWN"}[case]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+{"state": "UNKNOWN", "generation": 2, "dispatch": "acknowledged", "thread_id": "01a233ae-a012-7303-9514-5252d95cd390", "turn_id": "01a233ae-a02a-7320-98c2-8bf0e9527db9", "progress": {"item/started": 1, "turn/started": 1}, "evidence": "possible_send", "reason": "provider_failure", "result": null, "quota_windows": {"primary": {"usedPercent": 11}}, "interrupt_intent": false}
+
+{"history": false, "logging": "off", "no_route": true, "caps": 0, "no_new_privs": true}
+{"request": true, "tools": 0, "model": "gpt-6.2-sol"}
+
+Traceback (most recent call last):
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 141, in main
+    rows=[demo(base,image,release,c) for c in ("complete","cancel","ambiguous")]
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/apps/IT TRAINING PROJECT CODE/projects/JARVIS/tasks/phase1b2-20261201/source/qualification/phase1b2/offline.py", line 104, in demo
+    raise RuntimeError("offline backend "+case+" "+op)
+RuntimeError: offline backend complete execute
