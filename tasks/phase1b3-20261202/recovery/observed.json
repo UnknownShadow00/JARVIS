@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-12-02T20:35:28.410559-06:00",
+  "host": "nexus-services",
+  "sudo": "sudo-rs 0.2.13-0ubuntu1.2",
+  "receipt_sha256": "7d0df6ef951319ea4629b5e7ff2bf12299a523e700464c8c713b6d7aebe14035",
+  "inventory": {
+    "files": 306,
+    "directories": 36,
+    "worker_files": 16,
+    "qual_files": 290,
+    "extra_paths": 0
+  },
+  "paths": {
+    "/etc/sudoers.d/jarvis-phase1b-history": "0:0 0440 - links=1",
+    "/etc/sudoers.d/.jarvis-phase1b-history.disabled": "absent",
+    "/etc/sudoers.d/jarvis-phase1b-execute": "absent",
+    "/etc/sudoers.d/.jarvis-phase1b-execute.disabled": "absent",
+    "/etc/jarvis-phase1b2-window": "0:0 0711 d links=2",
+    "/etc/jarvis-phase1b2-window/active": "absent",
+    "/etc/jarvis-phase1b2-window/.preparing": "absent",
+    "/etc/jarvis-phase1b2-window/.revoked": "absent",
+    "/etc/jarvis-phase1b2": "0:981 0750 d links=2",
+    "/var/lib/jarvis-phase1b2": "999:981 0700 d links=2"
+  },
+  "identities": {
+    "jarvis-backend-stage": {
+      "uid": 999,
+      "gid": 981,
+      "group": "jarvis-backend-stage",
+      "groups": [
+        981
+      ],
+      "home": "/var/lib/jarvis-phase1b2",
+      "shell": "/usr/sbin/nologin"
+    },
+    "codex-jarvis": {
+      "uid": 1002,
+      "gid": 1002,
+      "group": "codex-jarvis",
+      "groups": [
+        1002
+      ],
+      "home": "/home/codex-jarvis",
+      "shell": "/bin/bash"
+    }
+  },
+  "flags": {
+    "execute": false,
+    "reconcile": false
+  },
+  "processes": {
+    "original_driver_pids": [],
+    "stage_or_worker_pids": [],
+    "recognized_recorder_processes": []
+  },
+  "production": {
+    "metadata_sha256": "de728a7c1668544ceb767acfc61e1d3800b59bfaad1bf77494fac26295bb75c4",
+    "snapshot_sha256": "b92549b9bf15b9844424259578319adfbed69869a75f4001e376cf680c9615f8",
+    "same_as_operator_baseline": true
+  },
+  "sudo_pam": {
+    "includes": [
+      "common-account",
+      "common-auth",
+      "common-session-noninteractive",
+      "sudo"
+    ],
+    "modules": [
+      "pam_cap.so",
+      "pam_deny.so",
+      "pam_env.so",
+      "pam_limits.so",
+      "pam_permit.so",
+      "pam_umask.so",
+      "pam_unix.so"
+    ],
+    "unknown_modules": [],
+    "unclassified_lines": 0
+  },
+  "ssh_pam": {
+    "includes": [
+      "common-account",
+      "common-auth",
+      "common-password",
+      "common-session",
+      "sshd"
+    ],
+    "modules": [
+      "pam_cap.so",
+      "pam_deny.so",
+      "pam_env.so",
+      "pam_keyinit.so",
+      "pam_limits.so",
+      "pam_loginuid.so",
+      "pam_mail.so",
+      "pam_motd.so",
+      "pam_nologin.so",
+      "pam_permit.so",
+      "pam_selinux.so",
+      "pam_systemd.so",
+      "pam_umask.so",
+      "pam_unix.so"
+    ],
+    "unknown_modules": [],
+    "unclassified_lines": 0
+  },
+  "local_logging": {
+    "rsyslog_files": [
+      "rsyslog.conf",
+      "20-ufw.conf",
+      "21-cloudinit.conf",
+      "50-default.conf"
+    ],
+    "forwarding_candidates": 0,
+    "include_statements": [
+      "$IncludeConfig /etc/rsyslog.d/*.conf"
+    ],
+    "local_auth_route": true,
+    "sudo_conf_active_lines": 0,
+    "services": [
+      "auditd.service  not-found inactive dead    auditd.service",
+      "rsyslog.service loaded    active   running System Logging Service"
+    ]
+  },
+  "journal": {
+    "since_local": "2026-12-02 19:53:27",
+    "sudo_entries": 165,
+    "policy_listings_for_worker": 5,
+    "worker_command_events": 0,
+    "live_action_events": 0,
+    "revocations": 0
+  }
+}

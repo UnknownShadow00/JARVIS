@@ -1,0 +1,4 @@
+# Identity and filesystem access
+At observation, NSS returned no passwd or group entry for jarvis-backend-stage. The installed worker is codex-jarvis UID/GID 1002, with only group 1002. Its home directory itself was codex-jarvis:codex-jarvis 0700. Nothing inside it was opened. No process owned by UID 1002 appeared. The current administrative user was nexus, UID 1000.
+
+The prepared block uses the reviewed system account with its own group, /usr/sbin/nologin and /var/lib/jarvis-phase1b2. It checks only metadata for worker-home traversal and signing-key readability, and tests both principals' write and traverse permissions. It tests effective service denial at the projects ancestor, JARVIS task state, protected Docker storage and Docker socket. Production compose maps ./data to /app/data. The custody check creates separate root signing and staging ledger/recovery material. No key values enter the receipt. All effective negative tests await account creation.

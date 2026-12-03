@@ -1951,3 +1951,15 @@ Next: Independent Astra High R2 review of source and exact reproducers; no integ
 - Files changed: tasks/phase1b2-20261201/source on staging/phase1b2-20261201 (base 92f3e81ed4a94012b3c3c02ffddbaced2d64d37f, end fd652f2a7f99dfdda5684a36be852f6f3aa1d9bb; scoped paths in FILES_CHANGED.csv), tasks/phase1b2-20261201 release/evidence and JARVIS-Phase-1B2-Staging-Acceptance.zip, tasks/loop-log.md.
 - Result: Offline PASS. 1091 distinct tests passed, 0 failed, 0 skipped; 415 repeats and 59 canonical controls passed. Three native loopback scenarios produced COMPLETED, CANCELLED and UNKNOWN with one synthetic POST each and no redispatch. No privileged host installation, live provider turn, production database change, merge or push. Verified 53 payload hashes, 54 ZIP CRCs, installer on final archive and clean checkout replay. ZIP 3620351 bytes, SHA-256 0a26d1b0dae276a015f9cef3b7e4aecd49bfae2a839c1afc33c5cdb4640978d8.
 - Next: Owner decisions A-E for root release/CA, dedicated stage identity, fixed sudo grants, trust/network/reserve, and one separately attended live turn. Verify actual UID transition and private stdio with the unarmed history preflight before authorizing live execution.
+
+## [2026-12-02T18:44:02-06:00] Task Completed
+- Task: Prepare and verify the Phase 1B.3 unarmed host preflight and administrator handoff on VM161.
+- Files changed: tasks/phase1b3-20261202/ (release verification, isolated probes, operator script, checkpoint reports, manifest and verified ZIP), tasks/loop-log.md.
+- Result: PASS for release integrity, visible host preflight, 19 isolated boundary tests, disposable database and sudo fixtures. Host acceptance BLOCKED at interactive sudo authentication. No grant, account, installation, production change or live turn.
+- Next: Run the digest-checked owner-unarmed.sh in the private Nexus terminal, then reconcile the operator receipt and effective host state.
+
+## [2026-12-02T20:37:11-06:00] Task Completed
+- Task: Reconcile the interrupted Phase 1B.3 operator attempt, verify installed staging and prepare automatic host verification and narrow history retirement.
+- Files changed: tasks/phase1b3-20261202/recovery/ (verification driver, tests, host observations, installed inventory, reports and verified evidence ZIP), tasks/loop-log.md.
+- Result: PASS for 306 installed files, service and worker identities and production snapshot. Original driver gone; history rule remained active without a retirement receipt. Protected checks and host transition blocked on interactive sudo. Zero live submissions by this recovery.
+- Next: Run the single digest-checked verify-and-retire command and resume from its JSONL receipt. Hold Phase 1B.4.

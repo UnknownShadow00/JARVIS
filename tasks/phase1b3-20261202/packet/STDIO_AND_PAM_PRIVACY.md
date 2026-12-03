@@ -1,0 +1,6 @@
+# Worker stdio and host recording
+Readable /etc/pam.d/sudo included pam_limits, pam_env with user_readenv=0, common-auth, common-account and common-session-noninteractive. The inspected noninteractive session stack included pam_permit, pam_deny, pam_umask and pam_unix. Inspection of these files found no direct pam_tty_audit entry in that stack. Access to the effective privileged sudo policy, the actual operator terminal and any external recording facilities remains pending. Host privacy is unverified.
+
+In the reviewed unarmed history branch, worker.py checks its fixed arguments, immutable release, uid/gid and window absence, emits only diagnostic fields and exits before credential discovery, creating temporary runtime files, starting a child or entering provider logic. Wire constructs pipes, a clean fixed PATH and locale, cwd /, discarded child stderr and a separate process session. The unarmed worker does not report its full environment. Non-TTY pipes alone cannot establish recording policy.
+
+The owner must inspect effective sudo includes/defaults, PAM, terminal/SSH capture, logging plug-ins and external recording for the actual session. Stop if the private channel cannot be established. Keep existing host auditing enabled. Receipt milestones omit raw terminal transcripts and diagnostic streams.
